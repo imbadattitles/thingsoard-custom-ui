@@ -387,7 +387,7 @@
                   "name": "transportMsgCountHourly",
                   "type": "timeseries",
                   "label": "{i18n:widgets.transport-messages.title}",
-                  "color": "#305680",
+                  "color": "#00F3FF",
                   "settings": {
                     "showInLegend": true,
                     "dataHiddenByDefault": false,
@@ -501,7 +501,7 @@
                   "weight": "600",
                   "lineHeight": "1"
                 },
-                "labelColor": "rgba(0, 0, 0, 0.54)",
+                "labelColor": "rgba(139, 148, 163, 0.9)",
                 "position": "left",
                 "showTickLabels": true,
                 "tickLabelFont": {
@@ -512,14 +512,14 @@
                   "weight": "400",
                   "lineHeight": "1"
                 },
-                "tickLabelColor": "rgba(0, 0, 0, 0.54)",
+                "tickLabelColor": "rgba(139, 148, 163, 0.9)",
                 "ticksFormatter": "return value === 0 ? value : ((value / 1000) + 'k');",
                 "showTicks": false,
-                "ticksColor": "rgba(0, 0, 0, 0.54)",
+                "ticksColor": "rgba(255, 255, 255, 0.3)",
                 "showLine": false,
-                "lineColor": "rgba(0, 0, 0, 0.54)",
+                "lineColor": "rgba(255, 255, 255, 0.2)",
                 "showSplitLines": false,
-                "splitLinesColor": "rgba(0, 0, 0, 0.12)",
+                "splitLinesColor": "rgba(255, 255, 255, 0.1)",
                 "id": "default",
                 "order": 0,
                 "min": 0,
@@ -540,7 +540,7 @@
                 "weight": "600",
                 "lineHeight": "1"
               },
-              "labelColor": "rgba(0, 0, 0, 0.54)",
+              "labelColor": "rgba(139, 148, 163, 0.9)",
               "position": "bottom",
               "showTickLabels": true,
               "tickLabelFont": {
@@ -551,14 +551,14 @@
                 "weight": "400",
                 "lineHeight": "1"
               },
-              "tickLabelColor": "rgba(0, 0, 0, 0.54)",
+              "tickLabelColor": "rgba(139, 148, 163, 0.9)",
               "ticksFormat": {},
               "showTicks": false,
-              "ticksColor": "rgba(0, 0, 0, 0.54)",
+              "ticksColor": "rgba(255, 255, 255, 0.3)",
               "showLine": false,
-              "lineColor": "rgba(0, 0, 0, 0.54)",
+              "lineColor": "rgba(255, 255, 255, 0.2)",
               "showSplitLines": false,
-              "splitLinesColor": "rgba(0, 0, 0, 0.12)"
+              "splitLinesColor": "rgba(255, 255, 255, 0.1)"
             },
             "noAggregationBarWidthSettings": {
               "strategy": "group",
@@ -582,7 +582,7 @@
               "weight": "400",
               "lineHeight": "16px"
             },
-            "legendLabelColor": "rgba(0, 0, 0, 0.76)",
+            "legendLabelColor": "rgba(255, 255, 255, 0.78)",
             "legendConfig": {
               "direction": "column",
               "position": "top",
@@ -603,7 +603,7 @@
               "weight": "500",
               "lineHeight": "16px"
             },
-            "tooltipValueColor": "rgba(0, 0, 0, 0.76)",
+            "tooltipValueColor": "rgba(255, 255, 255, 0.9)",
             "tooltipShowDate": true,
             "tooltipDateFormat": {
               "format": null,
@@ -620,9 +620,9 @@
               "weight": "400",
               "lineHeight": "16px"
             },
-            "tooltipDateColor": "rgba(0, 0, 0, 0.76)",
+            "tooltipDateColor": "rgba(139, 148, 163, 0.95)",
             "tooltipDateInterval": false,
-            "tooltipBackgroundColor": "rgba(255, 255, 255, 0.76)",
+            "tooltipBackgroundColor": "rgba(13, 17, 24, 0.94)",
             "tooltipBackgroundBlur": 4,
             "animation": {
               "animation": true,
@@ -636,7 +636,7 @@
             },
             "background": {
               "type": "color",
-              "color": "#fff",
+              "color": "#0d1118",
               "overlay": {
                 "enabled": false,
                 "color": "rgba(255,255,255,0.72)",
@@ -664,7 +664,7 @@
             "style": "normal",
             "lineHeight": "24px"
           },
-          "titleColor": "rgba(0, 0, 0, 0.87)",
+          "titleColor": "rgba(255, 255, 255, 0.9)",
           "titleTooltip": "",
           "widgetStyle": {},
           "widgetCss": ".tb-widget-container > .tb-widget {\n    border: none !important;\n    border-radius: 0 !important;\n    box-shadow: none !important;\n}\n\n.tb-time-series-chart-panel div.tb-widget-title {\n    padding-top: 5px;\n    padding-left: 5px;\n}",
@@ -712,7 +712,7 @@
                   "name": "activeDevicesCountHourly",
                   "type": "timeseries",
                   "label": "{i18n:device.devices}",
-                  "color": "#305680",
+                  "color": "#00F3FF",
                   "settings": {
                     "showInLegend": true,
                     "dataHiddenByDefault": false,
@@ -830,7 +830,7 @@
                   "weight": "600",
                   "lineHeight": "1"
                 },
-                "labelColor": "rgba(0, 0, 0, 0.54)",
+                "labelColor": "rgba(139, 148, 163, 0.9)",
                 "position": "left",
                 "showTickLabels": true,
                 "tickLabelFont": {
@@ -841,14 +841,14 @@
                   "weight": "400",
                   "lineHeight": "1"
                 },
-                "tickLabelColor": "rgba(0, 0, 0, 0.54)",
+                "tickLabelColor": "rgba(139, 148, 163, 0.9)",
                 "ticksFormatter": null,
                 "showTicks": false,
-                "ticksColor": "rgba(0, 0, 0, 0.54)",
+                "ticksColor": "rgba(255, 255, 255, 0.3)",
                 "showLine": false,
-                "lineColor": "rgba(0, 0, 0, 0.54)",
+                "lineColor": "rgba(255, 255, 255, 0.2)",
                 "showSplitLines": false,
-                "splitLinesColor": "rgba(0, 0, 0, 0.12)",
+                "splitLinesColor": "rgba(255, 255, 255, 0.1)",
                 "id": "default",
                 "order": 0,
                 "min": 0
@@ -868,7 +868,7 @@
                 "weight": "600",
                 "lineHeight": "1"
               },
-              "labelColor": "rgba(0, 0, 0, 0.54)",
+              "labelColor": "rgba(139, 148, 163, 0.9)",
               "position": "bottom",
               "showTickLabels": true,
               "tickLabelFont": {
@@ -879,14 +879,14 @@
                 "weight": "400",
                 "lineHeight": "1"
               },
-              "tickLabelColor": "rgba(0, 0, 0, 0.54)",
+              "tickLabelColor": "rgba(139, 148, 163, 0.9)",
               "ticksFormat": {},
               "showTicks": false,
-              "ticksColor": "rgba(0, 0, 0, 0.54)",
+              "ticksColor": "rgba(255, 255, 255, 0.3)",
               "showLine": false,
-              "lineColor": "rgba(0, 0, 0, 0.54)",
+              "lineColor": "rgba(255, 255, 255, 0.2)",
               "showSplitLines": false,
-              "splitLinesColor": "rgba(0, 0, 0, 0.12)"
+              "splitLinesColor": "rgba(255, 255, 255, 0.1)"
             },
             "noAggregationBarWidthSettings": {
               "strategy": "group",
@@ -910,7 +910,7 @@
               "weight": "400",
               "lineHeight": "16px"
             },
-            "legendLabelColor": "rgba(0, 0, 0, 0.76)",
+            "legendLabelColor": "rgba(255, 255, 255, 0.78)",
             "legendConfig": {
               "direction": "column",
               "position": "top",
@@ -931,7 +931,7 @@
               "weight": "500",
               "lineHeight": "16px"
             },
-            "tooltipValueColor": "rgba(0, 0, 0, 0.76)",
+            "tooltipValueColor": "rgba(255, 255, 255, 0.9)",
             "tooltipShowDate": true,
             "tooltipDateFormat": {
               "format": null,
@@ -948,9 +948,9 @@
               "weight": "400",
               "lineHeight": "16px"
             },
-            "tooltipDateColor": "rgba(0, 0, 0, 0.76)",
+            "tooltipDateColor": "rgba(139, 148, 163, 0.95)",
             "tooltipDateInterval": false,
-            "tooltipBackgroundColor": "rgba(255, 255, 255, 0.76)",
+            "tooltipBackgroundColor": "rgba(13, 17, 24, 0.94)",
             "tooltipBackgroundBlur": 4,
             "animation": {
               "animation": true,
@@ -964,7 +964,7 @@
             },
             "background": {
               "type": "color",
-              "color": "#fff",
+              "color": "#0d1118",
               "overlay": {
                 "enabled": false,
                 "color": "rgba(255,255,255,0.72)",
@@ -992,7 +992,7 @@
             "style": "normal",
             "lineHeight": "24px"
           },
-          "titleColor": "rgba(0, 0, 0, 0.87)",
+          "titleColor": "rgba(255, 255, 255, 0.9)",
           "titleTooltip": "",
           "widgetStyle": {},
           "widgetCss": ".tb-widget-container > .tb-widget {\n    border: none !important;\n    border-radius: 0 !important;\n    box-shadow: none !important;\n}\n\n.tb-time-series-chart-panel div.tb-widget-title {\n    padding-top: 5px;\n    padding-left: 5px;\n}",
@@ -1110,7 +1110,7 @@
             },
             "background": {
               "type": "color",
-              "color": "#fff",
+              "color": "#0d1118",
               "overlay": {
                 "enabled": false,
                 "color": "rgba(255,255,255,0.72)",

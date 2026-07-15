@@ -13,11 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+@import '../../../../../scss/constants';
+
 :host ::ng-deep {
   tb-entities-table {
     &.tb-details-mode {
       .mat-drawer-container {
-        background-color: white;
+        background-color: $tb-color-black;
       }
     }
     .assignee-cell {
@@ -52,7 +54,7 @@
           height: 28px;
           font-size: 28px;
           margin-right: 8px;
-          color: rgba(0, 0, 0, 0.38);
+          color: rgba($tb-color-aquamarin, 0.72);
           overflow: visible;
         }
       }

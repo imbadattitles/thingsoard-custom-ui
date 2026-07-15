@@ -22,7 +22,8 @@
   height: 100%;
 
   .tb-two-factor-auth-login-content {
-    background-color: #eee;
+    color: $tb-color-white;
+    background-color: $tb-color-black;
     --mat-card-elevated-container-elevation: none;
 
     .progress-bar {

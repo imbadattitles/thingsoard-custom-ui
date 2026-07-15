@@ -28,12 +28,13 @@
     .tb-entity-table-content {
       width: 100%;
       height: 100%;
-      background: #fff;
+      color: $tb-color-white;
+      background: $tb-color-surface;
       overflow: hidden;
 
       &.tb-outlined-border {
         box-shadow: 0 0 0 0 rgb(0 0 0 / 20%), 0 0 0 0 rgb(0 0 0 / 14%), 0 0 0 0 rgb(0 0 0 / 12%);
-        border: solid 1px #e0e0e0;
+        border: solid 1px rgba($tb-color-aquamarin, 0.2);
         border-radius: 4px;
       }
 

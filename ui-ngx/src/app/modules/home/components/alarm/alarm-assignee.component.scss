@@ -13,6 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+@import '../../../../../scss/constants';
+
 .user-avatar {
   display: inline-flex;
   justify-content: center;
@@ -27,7 +29,7 @@
 
 .unassigned-icon {
   font-size: 28px;
-  color: rgba(0, 0, 0, 0.38);
+  color: rgba($tb-color-aquamarin, 0.72);
   overflow: visible;
   margin-left: 12px;
   margin-right: 20px;

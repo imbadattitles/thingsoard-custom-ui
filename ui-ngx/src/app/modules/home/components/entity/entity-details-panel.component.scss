@@ -13,11 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+@import '../../../../../scss/constants';
+
 :host {
   width: 100%;
   height: 100%;
   display: flex;
   flex-direction: column;
+  color: $tb-color-white;
+  background: $tb-color-surface;
 }
 
 :host ::ng-deep {
@@ -30,6 +34,8 @@
           left: 0;
           right: 0;
           bottom: 0;
+          color: $tb-color-white;
+          background: $tb-color-surface;
         }
         > .mat-mdc-tab-header {
           .mat-mdc-tab {

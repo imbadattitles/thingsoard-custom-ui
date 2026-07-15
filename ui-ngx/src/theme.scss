@@ -24,45 +24,113 @@
 @include mat.app-background();
 
 $tb-mat-indigo: (
-  50: #e8eaf6,
-  100: #c5cae9,
-  200: #9fa8da,
-  300: $tb-primary-color-light,
-  400: #5c6bc0,
+  50: #e5fdff,
+  100: #b8faff,
+  200: #8affff,
+  300: #52f8ff,
+  400: #21f5ff,
   500: $tb-primary-color,
-  600: $tb-secondary-color,
-  700: #303f9f,
-  800: #283593,
-  900: #1a237e,
+  600: #00d9e5,
+  700: #00b6c2,
+  800: #008f99,
+  900: #00616a,
   A100: $tb-hue3-color,
-  A200: #536dfe,
-  A400: #3d5afe,
-  A700: #304ffe,
+  A200: $tb-color-fuchsia,
+  A400: $tb-color-magenta,
+  A700: $tb-color-violet,
   contrast: (
-    50: rgba(black, 0.87),
-    100: rgba(black, 0.87),
-    200: rgba(black, 0.87),
-    300: white,
-    400: white,
-    500: white,
-    600: white,
+    50: black,
+    100: black,
+    200: black,
+    300: black,
+    400: black,
+    500: black,
+    600: black,
+    700: black,
+    800: white,
+    900: white,
+    A100: white,
+    A200: black,
+    A400: black,
+    A700: white,
+  )
+);
+
+$tb-mat-orange: (
+  50: #fff7e5,
+  100: #ffe7b3,
+  200: #ffd680,
+  300: #ffc44d,
+  400: #ffb726,
+  500: $tb-color-orange,
+  600: #f59b00,
+  700: #dc8500,
+  800: #bd6f00,
+  900: #884b00,
+  A100: #fff1cc,
+  A200: #ffdc80,
+  A400: #ffc233,
+  A700: $tb-color-orange,
+  contrast: (
+    50: black,
+    100: black,
+    200: black,
+    300: black,
+    400: black,
+    500: black,
+    600: black,
+    700: black,
+    800: black,
+    900: white,
+    A100: black,
+    A200: black,
+    A400: black,
+    A700: black,
+  )
+);
+
+$tb-mat-magenta: (
+  50: #ffe5f2,
+  100: #ffb3d5,
+  200: #ff80b7,
+  300: #ff4d99,
+  400: #ff2687,
+  500: $tb-color-magenta,
+  600: #e60072,
+  700: #c40062,
+  800: #a10051,
+  900: #700038,
+  A100: #ffd6e8,
+  A200: #ff8fbe,
+  A400: $tb-color-fuchsia,
+  A700: $tb-color-violet,
+  contrast: (
+    50: black,
+    100: black,
+    200: black,
+    300: black,
+    400: black,
+    500: black,
+    600: black,
     700: white,
     800: white,
     900: white,
-    A100: rgba(black, 0.87),
-    A200: white,
-    A400: white,
+    A100: black,
+    A200: black,
+    A400: black,
     A700: white,
   )
 );
 
 $tb-primary: mat.m2-define-palette($tb-mat-indigo);
-$tb-accent: mat.m2-define-palette(mat.$m2-deep-orange-palette);
+$tb-accent: mat.m2-define-palette($tb-mat-orange);
+$tb-warn: mat.m2-define-palette($tb-mat-magenta);
 
-$tb-mat-theme: mat.m2-define-light-theme((
+$tb-mat-theme: mat.m2-define-dark-theme((
   color: (
     primary: $tb-primary,
-    accent: $tb-accent
+    accent: $tb-accent,
+    warn: $tb-warn
   ),
   typography: mat.m2-define-typography-config(
     $button: mat.m2-define-typography-level(14px, 36px, 500, $letter-spacing: 0.03125em)
@@ -71,59 +139,32 @@ $tb-mat-theme: mat.m2-define-light-theme((
 ));
 
 $tb-theme-system: m2-utils.get-system($tb-mat-theme);
-$tb-theme-system: map_merge($tb-theme-system, ( background: map_get(mat.$m2-grey-palette, 200) ));
+$tb-theme-system: map_merge($tb-theme-system, (
+  background: $tb-color-black,
+  on-background: $tb-color-white,
+  surface: $tb-color-surface,
+  on-surface: $tb-color-white,
+  surface-variant: $tb-color-surface-raised,
+  on-surface-variant: $tb-color-muted,
+  surface-bright: $tb-color-surface-raised,
+  surface-container: $tb-color-surface,
+  surface-container-high: $tb-color-surface-raised,
+  surface-container-highest: #121722,
+  surface-container-low: #05070b,
+  surface-container-lowest: $tb-color-black,
+  surface-dim: $tb-color-black,
+  surface-tint: $tb-color-aquamarin,
+  outline: rgba($tb-color-white, 0.16),
+  outline-variant: rgba($tb-color-white, 0.28)
+));
 $tb-theme: map_merge($tb-mat-theme, (_mat-system: $tb-theme-system));
 
 $primary: mat.m2-get-color-from-palette($tb-primary);
 $accent: mat.m2-get-color-from-palette($tb-accent);
 
-$tb-dark-mat-indigo: (
-  50: #e8eaf6,
-  100: #c5cae9,
-  200: #9fa8da,
-  300: #7986cb,
-  400: #5c6bc0,
-  500: $tb-dark-primary-color,
-  600: $tb-secondary-color,
-  700: #303f9f,
-  800: $tb-primary-color,
-  900: #1a237e,
-  A100: $tb-hue3-color,
-  A200: #536dfe,
-  A400: #3d5afe,
-  A700: #304ffe,
-  contrast: (
-    50: rgba(black, 0.87),
-    100: rgba(black, 0.87),
-    200: rgba(black, 0.87),
-    300: rgba(black, 0.87),
-    400: rgba(black, 0.87),
-    500: map_get($tb-mat-indigo, 900),
-    600: white,
-    700: white,
-    800: white,
-    900: white,
-    A100: rgba(black, 0.87),
-    A200: rgba(black, 0.87),
-    A400: rgba(black, 0.87),
-    A700: rgba(black, 0.87),
-  )
-);
-
-$tb-dark-primary: mat.m2-define-palette($tb-dark-mat-indigo);
-
-$tb-dark-theme: mat.m2-define-dark-theme((
-  color: (
-    primary: $tb-dark-primary,
-    accent: $tb-accent
-  ),
-  typography: mat.m2-define-typography-config(),
-  density: 0
-));
-
-$tb-dark-theme-system: m2-utils.get-system($tb-dark-theme);
-$tb-dark-theme-system: map_merge($tb-dark-theme-system, ( surface: map_get($tb-dark-mat-indigo, 800) ));
-$tb-dark-theme: map_merge($tb-dark-theme, (_mat-system: $tb-dark-theme-system));
+// Several ThingsBoard templates explicitly opt into .tb-dark. Keep that
+// namespace on the same branded theme so nested content does not switch back.
+$tb-dark-theme: $tb-theme;
 
 @mixin mat-fab-toolbar-theme($theme) {
   $primary: map-get($theme, primary);

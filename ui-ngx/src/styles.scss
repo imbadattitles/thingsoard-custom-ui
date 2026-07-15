@@ -1351,3 +1351,6 @@ pre.tb-highlight {
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+// Must stay last: these rules replace legacy hard-coded light colors.
+@import './scss/fantik-theme';

@@ -58,11 +58,16 @@
       .password-requirements > p {
         margin: 0 0 8px;
         letter-spacing: 0.25px;
-        color: rgba(0, 0, 0, 0.87);
+        color: $tb-color-white;
+
+        tb-icon,
+        .mat-icon {
+          color: $tb-color-muted;
+        }
       }
 
       .mat-icon[data-mat-icon-name="check"] {
-        color: #24A148;
+        color: $tb-color-green;
       }
     }
 
@@ -83,7 +88,7 @@
   }
 
   .description {
-    color: rgba(0, 0, 0, 0.54);
+    color: $tb-color-muted;
     letter-spacing: 0.25px;
     margin-right: 8px;
   }

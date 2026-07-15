@@ -15,4 +15,10 @@
     limitations under the License.
 
 -->
-<tb-dashboard-page [embedded]="true" [dashboard]="dashboard"></tb-dashboard-page>
+<tb-dashboard-page class="tb-system-dashboard"
+                   [class.tb-gateways-dashboard]="dashboard?.name === 'ThingsBoard IoT Gateways'"
+                   [class.tb-api-usage-dashboard]="dashboard?.title === 'Api Usage' || dashboard?.name === 'API Usage'"
+                   [class.dark]="dashboard?.title === 'Api Usage' || dashboard?.name === 'API Usage'"
+                   [embedded]="true"
+                   [dashboard]="dashboard">
+</tb-dashboard-page>

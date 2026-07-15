@@ -59,11 +59,22 @@ div.tb-dashboard-page.mobile-app {
 
 tb-dashboard-toolbar {
   .mat-fab-toolbar {
+    .mat-fab-toolbar-background,
+    .mat-toolbar.mat-primary {
+      --mat-toolbar-container-background-color: #05070b;
+      --mat-toolbar-container-text-color: #{$tb-color-white};
+      color: $tb-color-white;
+      background: #05070b !important;
+      border-bottom: 1px solid rgba($tb-color-aquamarin, 0.24);
+    }
+
     mat-fab-trigger {
       .mat-mdc-fab {
         width: 36px;
         height: 36px;
         margin: 4px 0 0 4px;
+        color: $tb-color-black;
+        background: $tb-color-orange;
       }
     }
 

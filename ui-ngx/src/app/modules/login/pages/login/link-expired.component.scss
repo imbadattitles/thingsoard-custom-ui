@@ -19,7 +19,8 @@
   display: flex;
   flex: 1 1 0;
   .tb-expired-link-content {
-    background-color: #eee;
+    color: $tb-color-white;
+    background-color: $tb-color-black;
     --mat-card-elevated-container-elevation: none;
     .tb-expired-link-card {
       letter-spacing: 0.15px;

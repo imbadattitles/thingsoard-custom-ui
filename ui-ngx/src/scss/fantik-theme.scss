@@ -1,0 +1,691 @@
+/**
+ * Fantik custom UI theme.
+ * Modified ThingsBoard UI: 2026.
+ */
+@import './constants';
+
+:root {
+  --fantik-black: #{$tb-color-black};
+  --fantik-surface: #{$tb-color-surface};
+  --fantik-surface-raised: #{$tb-color-surface-raised};
+  --fantik-border: #{$tb-color-border};
+  --fantik-muted: #{$tb-color-muted};
+  --fantik-aquamarin: #{$tb-color-aquamarin};
+  --fantik-magenta: #{$tb-color-magenta};
+  --fantik-green: #{$tb-color-green};
+  --fantik-fuchsia: #{$tb-color-fuchsia};
+  --fantik-orange: #{$tb-color-orange};
+  --fantik-violet: #{$tb-color-violet};
+  --fantik-white: #{$tb-color-white};
+}
+
+html,
+body,
+tb-root {
+  color: $tb-color-white;
+  background: $tb-color-black;
+}
+
+body.tb-default {
+  --tb-hover-color: #{rgba($tb-color-aquamarin, 0.07)};
+  --tb-current-entity-color: #{rgba($tb-color-magenta, 0.12)};
+  --mat-sidenav-container-background-color: #{$tb-color-black};
+  --mat-sidenav-content-background-color: #{$tb-color-black};
+  --mat-table-background-color: #{$tb-color-surface};
+  --mat-table-header-headline-color: #{$tb-color-muted};
+  --mat-table-row-item-label-text-color: #{$tb-color-white};
+  --mat-table-row-item-outline-color: #{rgba($tb-color-white, 0.1)};
+  --mat-dialog-container-color: #{$tb-color-surface-raised};
+  --mat-menu-container-color: #{$tb-color-surface-raised};
+}
+
+// Primary toolbars are used as page headers throughout the CE interface.
+// Keep the chrome black and use neon colors only as accents.
+body.tb-default .mat-toolbar.mat-primary {
+  --mat-toolbar-container-background-color: #05070b;
+  --mat-toolbar-container-text-color: #{$tb-color-white};
+  color: $tb-color-white;
+  background: #05070b;
+  border-bottom: 1px solid rgba($tb-color-aquamarin, 0.34);
+
+  .mat-icon,
+  .mat-mdc-select-value,
+  .mat-mdc-select-arrow {
+    color: $tb-color-white;
+  }
+
+  button:hover .mat-icon {
+    color: $tb-color-aquamarin;
+  }
+}
+
+// Dashboard toolbar uses an expanding FAB background which has its own
+// primary color and sits behind the transparent Material toolbar.
+body.tb-default tb-dashboard-toolbar {
+  mat-fab-toolbar.mat-primary .mat-fab-toolbar-background,
+  mat-fab-toolbar.mat-primary .mat-toolbar.mat-primary {
+    --mat-toolbar-container-background-color: #05070b;
+    --mat-toolbar-container-text-color: #{$tb-color-white};
+    color: $tb-color-white !important;
+    background: #05070b !important;
+  }
+
+  .mat-icon,
+  tb-icon {
+    color: $tb-color-white;
+  }
+}
+
+// Gateways and API usage are bundled system dashboards. Their resource JSON
+// contains white widget colors inline, unlike regular administration pages.
+// Scope the override to DashboardView so user-created dashboards keep their
+// own configured backgrounds and colors.
+body.tb-default tb-dashboard-view tb-dashboard-page.tb-system-dashboard {
+  // Bundled dashboards define #eee as an inline grid background. The inline
+  // value sits in the outer margin around widgets and must be overridden here.
+  tb-dashboard-layout > .mat-content,
+  tb-dashboard .tb-dashboard-content,
+  #gridster-background,
+  #gridster-child,
+  gridster {
+    background-color: $tb-color-black !important;
+  }
+
+  div.tb-widget {
+    --tb-orig-background-color: #{$tb-color-surface} !important;
+    --tb-current-entity-color: #{rgba($tb-color-magenta, 0.12)} !important;
+    --tb-current-entity-sticky-color: #1d0b17 !important;
+    --tb-hover-color: #{rgba($tb-color-aquamarin, 0.07)} !important;
+    --tb-hover-sticky-color: #082024 !important;
+    --tb-selected-color: #{rgba($tb-color-magenta, 0.12)} !important;
+    --tb-selected-sticky-color: #1d0b17 !important;
+    --mat-table-background-color: #{$tb-color-surface};
+    --mat-table-header-headline-color: #{$tb-color-muted};
+    --mat-table-row-item-label-text-color: #{$tb-color-white};
+    --mat-paginator-container-text-color: #{$tb-color-muted};
+    color: $tb-color-white !important;
+    background: $tb-color-surface !important;
+    border-color: rgba($tb-color-aquamarin, 0.18) !important;
+
+    .tb-widget-title,
+    .tb-widget-title .title,
+    .tb-widget-actions,
+    .mat-mdc-cell,
+    .mat-mdc-header-cell,
+    .mat-mdc-paginator,
+    span.no-data-found {
+      color: inherit !important;
+    }
+
+    .mat-mdc-table,
+    .mat-mdc-paginator,
+    mat-toolbar.mat-mdc-table-toolbar {
+      background: transparent !important;
+    }
+
+    .tb-widget-no-data {
+      background: transparent !important;
+
+      span {
+        color: $tb-color-muted !important;
+      }
+    }
+
+    button.mat-mdc-icon-button:not(:disabled) {
+      .mat-icon,
+      tb-icon,
+      svg {
+        color: rgba($tb-color-white, 0.78) !important;
+        fill: currentColor !important;
+      }
+
+      &:hover {
+        .mat-icon,
+        tb-icon,
+        svg {
+          color: $tb-color-aquamarin !important;
+        }
+      }
+    }
+  }
+
+  // The table widget declares the original light background again on its
+  // own host. Override it at the same level, including sticky header cells.
+  .tb-table-widget {
+    --tb-orig-background-color: #{$tb-color-surface} !important;
+    --mat-table-background-color: #{$tb-color-surface} !important;
+  }
+
+  .mat-mdc-header-row,
+  .mat-mdc-header-cell.mat-mdc-table-sticky,
+  .mat-mdc-cell.mat-mdc-table-sticky {
+    color: $tb-color-muted !important;
+    background: $tb-color-surface-raised !important;
+  }
+}
+
+// The API Usage dashboard uses chart-card backgrounds from its bundled JSON.
+// Its `dark` class also enables the native ThingsBoard/ECharts dark axis theme.
+body.tb-default tb-dashboard-view tb-dashboard-page.tb-api-usage-dashboard {
+  .tb-api-usage-panel,
+  .tb-time-series-chart-panel {
+    color: $tb-color-white !important;
+    background: $tb-color-surface-raised !important;
+    box-shadow: inset 0 0 0 1px rgba($tb-color-aquamarin, 0.12);
+  }
+
+  .tb-time-series-chart-panel {
+    .tb-widget-title,
+    .tb-time-series-chart-legend-type-label,
+    .tb-time-series-chart-legend-value,
+    .tb-time-series-chart-legend-item-label > div:last-child {
+      color: $tb-color-muted !important;
+    }
+
+    .tb-time-series-chart-legend-value {
+      color: $tb-color-white !important;
+    }
+  }
+
+  .tb-api-usage-panel {
+    .api-item {
+      border-radius: 4px;
+
+      &:hover {
+        background: rgba($tb-color-aquamarin, 0.06) !important;
+      }
+
+      &.active {
+        background: rgba($tb-color-magenta, 0.11) !important;
+
+        .mat-divider {
+          --mat-divider-color: #{$tb-color-magenta};
+        }
+      }
+    }
+
+    .api-item-title,
+    .api-item-statistic-count {
+      color: $tb-color-muted !important;
+    }
+
+    .api-item.enabled .api-item-statistic-status {
+      color: $tb-color-green !important;
+    }
+
+    .api-item.disabled .api-item-statistic-status {
+      color: $tb-color-magenta !important;
+    }
+
+    .api-item.warning .api-item-statistic-status {
+      color: $tb-color-orange !important;
+    }
+
+    .mat-divider {
+      --mat-divider-color: #{rgba($tb-color-white, 0.09)};
+    }
+  }
+}
+
+// Home is also delivered as a bundled system dashboard. Its JSON and the
+// specialised Angular widgets contain fixed light-theme colors, so give it
+// a dedicated dark scope without changing user-created dashboards.
+body.tb-default tb-home-links tb-dashboard-page.tb-home-dashboard {
+  #gridster-background,
+  #gridster-child {
+    background-color: $tb-color-black !important;
+  }
+
+  div.tb-widget {
+    --tb-orig-background-color: #{$tb-color-surface} !important;
+    --mat-table-background-color: transparent !important;
+    --mat-table-header-headline-color: #{$tb-color-muted} !important;
+    --mat-table-row-item-label-text-color: #{$tb-color-white} !important;
+    color: $tb-color-white !important;
+    background: $tb-color-surface !important;
+    border-color: rgba($tb-color-aquamarin, 0.16) !important;
+    box-shadow: 0 12px 32px rgba($tb-color-black, 0.5) !important;
+  }
+
+  .tb-home-widget-title,
+  .tb-title,
+  .tb-title-link,
+  .tb-item-title,
+  .tb-count,
+  .tb-link-text,
+  .tb-feature-text,
+  .tb-version,
+  .tb-version-link,
+  .tb-widget-title .title,
+  .mat-step-label,
+  .mat-step-label.mat-step-label-selected,
+  .mat-mdc-cell.title a,
+  .tb-cell.title a,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: $tb-color-white !important;
+  }
+
+  .tb-timewindow,
+  .tb-legend-label,
+  .tb-usage-item,
+  .tb-no-data-text,
+  .tb-no-last-visited-dashboards-text,
+  .mat-mdc-header-cell,
+  .mat-mdc-cell.last-visited,
+  .tb-cell.last-visited,
+  .tb-get-started .mat-vertical-content p,
+  .tb-get-started .mat-vertical-content li,
+  .tb-get-started .mat-vertical-content em {
+    color: $tb-color-muted !important;
+  }
+
+  .tb-usage-item-counts,
+  .mat-mdc-cell,
+  .tb-cell {
+    color: $tb-color-white !important;
+  }
+
+  .mat-mdc-table,
+  .mat-mdc-paginator,
+  .mat-stepper-vertical,
+  .mat-vertical-stepper-content,
+  .tb-get-started {
+    color: $tb-color-white !important;
+    background: transparent !important;
+  }
+
+  .mat-button-toggle-group.mat-button-toggle-group-appearance-standard.tb-toggle-header {
+    background: rgba($tb-color-white, 0.05) !important;
+
+    .mat-button-toggle.mat-button-toggle-appearance-standard {
+      color: $tb-color-muted !important;
+
+      &.mat-button-toggle-checked .mat-button-toggle-button {
+        color: $tb-color-aquamarin !important;
+        background: $tb-color-surface-raised !important;
+        border-color: $tb-color-aquamarin !important;
+      }
+    }
+  }
+
+  .tb-link,
+  .tb-link-button,
+  .tb-add-link-button,
+  .tb-feature-button,
+  .tb-version-info-container,
+  .tb-get-started .mat-vertical-stepper-header[aria-selected="true"],
+  .tb-get-started .mat-vertical-content-container,
+  .tb-get-started .tb-bordered-content,
+  .tb-get-started pre[class*="language-"] {
+    color: $tb-color-white !important;
+    background: $tb-color-surface-raised !important;
+    border-color: rgba($tb-color-aquamarin, 0.16) !important;
+    box-shadow: none !important;
+  }
+
+  .tb-link-icon-container,
+  .tb-feature-status {
+    color: $tb-color-aquamarin !important;
+    background: rgba($tb-color-aquamarin, 0.08) !important;
+  }
+
+  .tb-mobile-app-qrcode-panel {
+    color: $tb-color-white !important;
+
+    .tb-mobile-app-qrcode-overlay {
+      background: $tb-color-surface !important;
+    }
+
+    .tb-qrcode-label {
+      color: $tb-color-muted !important;
+    }
+
+    // A white quiet zone is required for reliable QR recognition.
+    .tb-qrcode {
+      background: $tb-color-white !important;
+    }
+  }
+
+  .tb-home-widget-link,
+  .tb-title-link,
+  .tb-version-link,
+  .tb-widget-actions button:not(:disabled) .mat-icon {
+    color: $tb-color-aquamarin !important;
+  }
+
+  .tb-get-started code[class*="language-"],
+  .tb-get-started pre[class*="language-"] span {
+    color: rgba($tb-color-white, 0.78) !important;
+    background: transparent !important;
+  }
+
+  .star:not(.starred),
+  .tb-title-icon,
+  .tb-info-icon,
+  .tb-home-widget-info-icon {
+    color: rgba($tb-color-white, 0.42) !important;
+  }
+
+  svg text {
+    fill: $tb-color-muted !important;
+  }
+}
+
+body.tb-default .tb-images .tb-images-content {
+  color: $tb-color-white;
+  background: $tb-color-surface !important;
+  border-color: rgba($tb-color-aquamarin, 0.2) !important;
+}
+
+body,
+.mat-app-background,
+.mat-drawer-container,
+.mat-sidenav-content,
+.tb-fullscreen-parent,
+.tb-progress-cover {
+  background-color: $tb-color-black;
+}
+
+a:not(.mat-mdc-button-base, .mdc-tab) {
+  color: $tb-color-aquamarin;
+  border-bottom-color: rgba($tb-color-aquamarin, 0.35);
+
+  &:hover,
+  &:focus {
+    color: $tb-color-white;
+    border-bottom-color: $tb-color-magenta;
+  }
+}
+
+// Legacy labels in ThingsBoard still contain fixed light-theme colors.
+label.tb-title,
+mat-label.tb-title,
+label.tb-small,
+.tb-readonly-label,
+div.tb-small,
+.tb-hint {
+  color: $tb-color-muted;
+}
+
+.tb-timewindow-panel,
+.tb-legend-config-panel,
+.tb-filter-panel,
+.tb-panel-container,
+.mat-mdc-menu-panel,
+.mat-mdc-select-panel {
+  color: $tb-color-white;
+  background: $tb-color-surface-raised;
+  border: 1px solid rgba($tb-color-aquamarin, 0.18);
+  box-shadow: 0 18px 48px rgba($tb-color-black, 0.72);
+}
+
+body.tb-default .mat-toolbar.mat-mdc-table-toolbar:not(.mat-primary) {
+  color: $tb-color-white;
+  background: $tb-color-surface !important;
+  border-bottom: 1px solid rgba($tb-color-aquamarin, 0.15);
+
+  .mat-toolbar-tools,
+  .tb-entity-table-title {
+    color: $tb-color-white;
+  }
+
+  button.mat-mdc-icon-button:not(:disabled) {
+    .mat-icon,
+    tb-icon {
+      color: rgba($tb-color-white, 0.78) !important;
+      fill: currentColor;
+    }
+
+    &:hover {
+      background: rgba($tb-color-aquamarin, 0.08);
+
+      .mat-icon,
+      tb-icon {
+        color: $tb-color-aquamarin !important;
+      }
+    }
+  }
+
+  button.mat-mdc-icon-button:disabled {
+    .mat-icon,
+    tb-icon {
+      color: rgba($tb-color-white, 0.28) !important;
+    }
+  }
+}
+
+// Entity tables are the base of Devices, Assets, Gateways, Customers and
+// most other administration pages. Their component stylesheet forces white.
+body.tb-default {
+  .tb-entity-table .tb-entity-table-content,
+  tb-entities-table .mat-drawer-container,
+  tb-attribute-table .mat-drawer-container,
+  tb-relation-table .mat-drawer-container,
+  tb-alarm-table .mat-drawer-container,
+  tb-event-table .mat-drawer-container,
+  tb-audit-log-table .mat-drawer-container,
+  tb-edge-downlink-table .mat-drawer-container,
+  tb-api-keys-table .mat-drawer-container,
+  .white-background {
+    --mat-sidenav-container-background-color: #{$tb-color-surface};
+    --mat-sidenav-content-background-color: #{$tb-color-surface};
+    color: $tb-color-white;
+    background: $tb-color-surface !important;
+  }
+
+  .tb-entity-table .tb-entity-table-content.tb-outlined-border {
+    border-color: rgba($tb-color-aquamarin, 0.2) !important;
+    box-shadow:
+      0 0 0 1px rgba($tb-color-magenta, 0.08),
+      0 16px 44px rgba($tb-color-black, 0.52) !important;
+  }
+
+  // Table action descriptors may provide black inline icon styles. Force the
+  // chrome to remain readable on the branded dark surface.
+  .tb-entity-table {
+    .mat-mdc-cell,
+    .mat-mdc-header-cell,
+    .mat-mdc-footer-cell {
+      button.mat-mdc-icon-button:not(:disabled),
+      .cell-action {
+        .mat-icon,
+        tb-icon,
+        svg {
+          color: rgba($tb-color-white, 0.72) !important;
+          fill: currentColor !important;
+        }
+      }
+
+      button.mat-mdc-icon-button:not(:disabled):hover {
+        background: rgba($tb-color-aquamarin, 0.08);
+
+        .mat-icon,
+        tb-icon,
+        svg {
+          color: $tb-color-aquamarin !important;
+        }
+      }
+
+      button.mat-mdc-icon-button:disabled {
+        .mat-icon,
+        tb-icon,
+        svg {
+          color: rgba($tb-color-white, 0.24) !important;
+          fill: currentColor !important;
+        }
+      }
+    }
+  }
+
+  .settings-card .details-toolbar {
+    color: $tb-color-white;
+    background: $tb-color-surface !important;
+    border-bottom-color: rgba($tb-color-aquamarin, 0.18) !important;
+  }
+
+  .mat-mdc-paginator {
+    color: $tb-color-muted;
+    background: $tb-color-surface;
+    border-top: 1px solid rgba($tb-color-white, 0.08);
+  }
+
+  .mat-mdc-paginator .mat-mdc-select-value,
+  .mat-mdc-paginator .mat-mdc-select-arrow,
+  .mat-mdc-paginator .mat-icon {
+    color: $tb-color-white;
+  }
+
+  // Floating editors and selector panels use their host background instead
+  // of Material surface tokens.
+  tb-aliases-entity-select-panel,
+  tb-filters-edit-panel,
+  tb-widget-types-panel,
+  tb-display-columns-panel,
+  tb-persistent-filter-panel,
+  tb-date-range-navigator-panel,
+  tb-alarm-assignee-panel,
+  tb-edit-widget,
+  tb-entity-version-diff {
+    color: $tb-color-white;
+    background: $tb-color-surface-raised !important;
+
+    .mat-content,
+    .mat-toolbar,
+    mat-form-field.search-users {
+      color: $tb-color-white;
+      background: $tb-color-surface-raised !important;
+    }
+  }
+
+  tb-manage-widget-actions .tb-entity-table-content,
+  tb-entity-versions-table .tb-entity-table-content,
+  .manage-dashboard-states .tb-entity-table-content {
+    color: $tb-color-white;
+    background: $tb-color-surface !important;
+  }
+
+  tb-widgets-bundle-widget .tb-bundle-widget-row,
+  tb-widgets-bundle-widget .tb-add-widget-button,
+  tb-widgets-bundle-widget .tb-add-bundle-widget-form {
+    color: $tb-color-white;
+    background: $tb-color-surface !important;
+    border-color: rgba($tb-color-aquamarin, 0.16);
+  }
+
+  tb-sent-notification-dialog {
+    tb-notification,
+    .notification-content {
+      color: $tb-color-white;
+      background: $tb-color-surface !important;
+      border-color: rgba($tb-color-aquamarin, 0.18) !important;
+    }
+  }
+
+  tb-edge-installation-dialog .mat-mdc-tab-header {
+    background: $tb-color-surface-raised !important;
+  }
+}
+
+.mat-mdc-table {
+  color: $tb-color-white;
+  background: $tb-color-surface;
+
+  .mat-mdc-header-row {
+    background: $tb-color-surface-raised;
+  }
+
+  .mat-mdc-row:hover:not(.tb-current-entity) {
+    background: rgba($tb-color-aquamarin, 0.07);
+  }
+
+  .mat-mdc-row.tb-current-entity,
+  .mat-mdc-row.mat-mdc-selected:not(.tb-current-entity) {
+    background: rgba($tb-color-magenta, 0.12);
+  }
+
+  .mat-mdc-cell,
+  .mat-mdc-header-cell,
+  .mat-mdc-footer-cell {
+    border-bottom-color: rgba($tb-color-white, 0.1);
+  }
+
+  .mat-mdc-cell .mat-icon {
+    color: rgba($tb-color-white, 0.72) !important;
+  }
+}
+
+.mat-expansion-panel,
+.mat-mdc-card,
+.mdc-dialog__surface {
+  color: $tb-color-white;
+  background: $tb-color-surface;
+}
+
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  border: 1px solid rgba($tb-color-magenta, 0.38);
+  box-shadow:
+    0 0 0 1px rgba($tb-color-aquamarin, 0.06),
+    0 24px 72px rgba($tb-color-black, 0.78);
+}
+
+.mat-mdc-form-field {
+  --mat-form-field-outlined-outline-color: #{rgba($tb-color-white, 0.2)};
+  --mat-form-field-outlined-hover-outline-color: #{rgba($tb-color-aquamarin, 0.62)};
+  --mat-form-field-outlined-focus-outline-color: #{$tb-color-aquamarin};
+  --mat-form-field-outlined-input-text-color: #{$tb-color-white};
+  --mat-form-field-outlined-label-text-color: #{$tb-color-muted};
+  --mat-form-field-outlined-focus-label-text-color: #{$tb-color-aquamarin};
+  --mat-form-field-outlined-caret-color: #{$tb-color-aquamarin};
+}
+
+.mat-mdc-tab-group,
+.mat-mdc-tab-nav-bar {
+  --mat-tab-header-active-label-text-color: #{$tb-color-aquamarin};
+  --mat-tab-header-active-focus-label-text-color: #{$tb-color-aquamarin};
+  --mat-tab-header-active-hover-label-text-color: #{$tb-color-aquamarin};
+  --mat-tab-header-active-indicator-color: #{$tb-color-magenta};
+  --mat-tab-header-active-focus-indicator-color: #{$tb-color-magenta};
+  --mat-tab-header-active-hover-indicator-color: #{$tb-color-magenta};
+  --mat-tab-header-inactive-label-text-color: #{$tb-color-muted};
+}
+
+.mat-mdc-progress-spinner,
+.mat-mdc-progress-bar {
+  --mdc-circular-progress-active-indicator-color: #{$tb-color-aquamarin};
+  --mdc-linear-progress-active-indicator-color: #{$tb-color-aquamarin};
+}
+
+.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-color: #{$tb-color-surface-raised};
+  --mdc-snackbar-supporting-text-color: #{$tb-color-white};
+  --mat-snack-bar-button-color: #{$tb-color-aquamarin};
+}
+
+.tb-error,
+.tb-error-message,
+mat-icon.tb-error {
+  color: $tb-color-magenta;
+}
+
+.tb-status-success,
+.tb-success {
+  color: $tb-color-green;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba($tb-color-aquamarin, 0.42);
+
+  &:hover {
+    background: rgba($tb-color-magenta, 0.72);
+  }
+}
+
+::selection {
+  color: $tb-color-black;
+  background: $tb-color-aquamarin;
+}

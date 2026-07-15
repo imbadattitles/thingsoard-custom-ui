@@ -22,8 +22,17 @@
   .tb-login-content {
     margin-top: 36px;
     margin-bottom: 76px;
-    background-color: #eee;
+    color: $tb-color-white;
+    background-color: $tb-color-black;
     --mat-card-elevated-container-elevation: none;
+
+    mat-card {
+      background: $tb-color-surface;
+      border: 1px solid rgba($tb-color-magenta, 0.55);
+      box-shadow:
+        0 0 0 1px rgba($tb-color-aquamarin, 0.08),
+        0 24px 80px rgba($tb-color-black, 0.9);
+    }
     .tb-login-form {
       @media #{$mat-gt-xs} {
         width: 480px !important;
@@ -74,8 +83,14 @@
       }
 
       a.login-with-button {
-        color: rgba(black, 0.87);
-        background-color: #ffffff;
+        color: $tb-color-white;
+        background-color: $tb-color-surface-raised;
+        border-color: rgba($tb-color-aquamarin, 0.32);
+
+        &:hover {
+          color: $tb-color-aquamarin;
+          border-color: $tb-color-aquamarin;
+        }
       }
 
       .login-button-container {

@@ -34,8 +34,9 @@
       height: 84px;
       min-height: 84px;
       border-radius: 4px 4px 0 0;
-      background: #fff;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+      color: $tb-color-white;
+      background: $tb-color-surface;
+      border-bottom: 1px solid rgba($tb-color-aquamarin, 0.18);
 
       .mat-toolbar-tools {
         padding: 0 8px;
@@ -92,7 +93,7 @@
 :host ::ng-deep {
   .tb-help {
     .mat-mdc-icon-button.mat-primary {
-      color: rgba(0, 0, 0, 0.52);
+      color: $tb-color-aquamarin;
     }
   }
 
