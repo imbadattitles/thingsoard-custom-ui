@@ -677,11 +677,83 @@ mat-icon.tb-error {
   color: $tb-color-green;
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba($tb-color-aquamarin, 0.42);
+// Global Fantik scrollbars. The explicit `.tb-default` selectors are needed
+// to override the scrollbar colors emitted by the default Material theme.
+html,
+body,
+body.tb-default,
+body.tb-default * {
+  scrollbar-width: thin;
+  scrollbar-color: #292e36 $tb-color-surface;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+body.tb-default::-webkit-scrollbar,
+body.tb-default *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track,
+body.tb-default::-webkit-scrollbar-track,
+body.tb-default *::-webkit-scrollbar-track {
+  background: $tb-color-surface;
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb,
+body.tb-default::-webkit-scrollbar-thumb,
+body.tb-default *::-webkit-scrollbar-thumb {
+  min-width: 28px;
+  min-height: 28px;
+  background: #292e36;
+  background-clip: padding-box;
+  border: 2px solid $tb-color-surface;
+  border-radius: 999px;
 
   &:hover {
-    background: rgba($tb-color-magenta, 0.72);
+    background: #373d47;
+    background-clip: padding-box;
+  }
+
+  &:active {
+    background: #464d58;
+    background-clip: padding-box;
+  }
+}
+
+html::-webkit-scrollbar-corner,
+body::-webkit-scrollbar-corner,
+body.tb-default::-webkit-scrollbar-corner,
+body.tb-default *::-webkit-scrollbar-corner {
+  background: $tb-color-surface;
+}
+
+// jquery.terminal ships its own scrollbar rules after the application theme.
+// Keep its console scrollbars on the same Fantik palette as the rest of UI.
+body.tb-default .terminal-scroller {
+  --color: #292e36;
+  --background: #{$tb-color-surface};
+  scrollbar-color: #292e36 $tb-color-surface;
+
+  &::-webkit-scrollbar {
+    background: $tb-color-surface;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #292e36;
+    border-color: $tb-color-surface;
+
+    &:hover {
+      background: #373d47;
+    }
+
+    &:active {
+      background: #464d58;
+    }
   }
 }
 
